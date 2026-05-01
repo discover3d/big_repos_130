@@ -1,0 +1,91 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://Entities/Interface/HUD.gd" type="Script" id=1]
+
+[node name="HUD" type="Control"]
+anchor_right = 1.0
+mouse_filter = 1
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource( 1 )
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+anchor_right = 1.0
+margin_bottom = 28.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 1017.0
+margin_bottom = 21.0
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="PanelContainer/HBoxContainer"]
+margin_right = 5.0
+margin_bottom = 14.0
+rect_min_size = Vector2( 5, 0 )
+color = Color( 0, 0, 0, 0 )
+
+[node name="WaveLabel" type="Label" parent="PanelContainer/HBoxContainer"]
+margin_left = 9.0
+margin_right = 52.0
+margin_bottom = 14.0
+text = "Wave: "
+
+[node name="Wave" type="Label" parent="PanelContainer/HBoxContainer"]
+margin_left = 56.0
+margin_right = 64.0
+margin_bottom = 14.0
+text = "0"
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/HBoxContainer"]
+margin_left = 68.0
+margin_right = 72.0
+margin_bottom = 14.0
+
+[node name="EnemiesLabel" type="Label" parent="PanelContainer/HBoxContainer"]
+margin_left = 76.0
+margin_right = 139.0
+margin_bottom = 14.0
+text = "Enemies: "
+
+[node name="Enemies" type="Label" parent="PanelContainer/HBoxContainer"]
+margin_left = 143.0
+margin_right = 151.0
+margin_bottom = 14.0
+text = "0"
+
+[node name="VSeparator2" type="VSeparator" parent="PanelContainer/HBoxContainer"]
+margin_left = 155.0
+margin_right = 159.0
+margin_bottom = 14.0
+
+[node name="ResourcesLabel" type="Label" parent="PanelContainer/HBoxContainer"]
+margin_left = 163.0
+margin_right = 237.0
+margin_bottom = 14.0
+text = "Resources: "
+
+[node name="Resources" type="Label" parent="PanelContainer/HBoxContainer"]
+margin_left = 241.0
+margin_right = 249.0
+margin_bottom = 14.0
+text = "0"
+
+[node name="VSeparator3" type="VSeparator" parent="PanelContainer/HBoxContainer"]
+margin_left = 253.0
+margin_right = 257.0
+margin_bottom = 14.0
+
+[node name="PointsLabel" type="Label" parent="PanelContainer/HBoxContainer"]
+margin_left = 261.0
+margin_right = 309.0
+margin_bottom = 14.0
+text = "Points: "
+
+[node name="Points" type="Label" parent="PanelContainer/HBoxContainer"]
+margin_left = 313.0
+margin_right = 321.0
+margin_bottom = 14.0
+text = "0"
+

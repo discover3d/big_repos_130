@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3 uid="uid://tltbseugl07f"]
+
+[ext_resource type="Texture2D" uid="uid://c0x06v0gpmfeh" path="res://Assets/FX/Death Explosion.png" id="1_8cj0v"]
+[ext_resource type="Script" path="res://Scenes/items/bullets/bullet.gd" id="1_utf6a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ukfm2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxrat"]
+atlas = ExtResource("1_8cj0v")
+region = Rect2(0, 0, 50, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8gox"]
+atlas = ExtResource("1_8cj0v")
+region = Rect2(50, 0, 50, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17bsm"]
+atlas = ExtResource("1_8cj0v")
+region = Rect2(100, 0, 50, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avclx"]
+atlas = ExtResource("1_8cj0v")
+region = Rect2(150, 0, 50, 55)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_33lmg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxrat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8gox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17bsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avclx")
+}],
+"loop": false,
+"name": &"impact",
+"speed": 8.0
+}]
+
+[node name="bullet" type="Area2D"]
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_utf6a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ukfm2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_33lmg")
+animation = &"impact"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

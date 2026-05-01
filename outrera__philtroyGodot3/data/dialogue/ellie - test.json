@@ -1,0 +1,78 @@
+{
+	"name": "Ellie",
+	"background": "background.png",
+	"dialogue": {
+		"a": {
+			"avatar": "res://data/npcs/ellie_talkanim.tscn",
+			"animate": "false",
+			"loop": "false",
+			"frame": 0,
+			"speech": [
+				"So, you got news for me?"
+			],
+			"replies": [{
+					"reply": "Trump is president",
+					"next": "b",
+					"exit": "false"
+				},
+				{
+					"reply": "The deed is set up, and you will have your order by tomorrow morning",
+					"next": "c",
+					"exit": "false"
+				},
+				{
+					"reply": "You´re not as cute as you think?",
+					"next": "b",
+					"exit": "false"
+				}
+			]
+		},
+		"b": {
+			"avatar": "res://data/npcs/ellie_talkanim.tscn",
+			"frame": 3,
+			"speech": ["You´re such a dick.."],
+			"replies": [{
+					"reply": "You will have your order by tomorrow morning",
+					"next": "c",
+					"exit": "false"
+				},
+				{
+					"reply": "Last time I heard, you were very into dicks.",
+					"next": "d",
+					"exit": "false"
+				}
+			]
+		},
+		"c": {
+			"avatar": "res://data/npcs/ellie_talkanim.tscn",
+			"frame": 2,
+			"speech": ["Awesome. I´ll met you here before school!"],
+			"replies": [{
+				"reply": "I´ll be waiting..",
+				"next": "e",
+				"exit": "true",
+				"bubble": "we´re in business"
+			}]
+		},
+		"d": {
+			"avatar": "res://data/npcs/ellie_talkanim.tscn",
+			"frame": 3,
+			"speech": ["Wait, what did you hear?! It´s all lies!"],
+			"replies": [{
+				"reply": "Chill, peanuts, you will have your order by tomorrow morning",
+				"next": "c",
+				"exit": "false"
+			}]
+		},
+		"e": {
+			"avatar": "res://data/npcs/ellie_talkanim.tscn",
+			"frame": 0,
+			"speech": ["See you tomorrow."],
+			"replies": [{
+				"reply": "...",
+				"next": "e",
+				"exit": "true",
+			}]
+		}
+	}
+}

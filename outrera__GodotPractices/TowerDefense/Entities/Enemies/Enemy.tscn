@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://Entities/Enemies/Enemy.gd" type="Script" id=1]
+[ext_resource path="res://Graphics/Sprites/Poro.png" type="Texture" id=2]
+
+[sub_resource type="Animation" id=1]
+
+resource_name = "Animate"
+length = 0.5
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Area2D/Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.25 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ 0, 1 ]
+}
+
+[node name="Enemy" type="Node2D"]
+script = ExtResource( 1 )
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape" type="CollisionPolygon2D" parent="Area2D"]
+polygon = PoolVector2Array( -5, 7, 5, 7, 8, 4, 8, 0, 4, -5, -6, -5, -9, -1, -9, 3 )
+
+[node name="Sprite" type="Sprite" parent="Area2D"]
+texture = ExtResource( 2 )
+hframes = 2
+frame = 1
+
+[node name="Name" type="Label" parent="Area2D"]
+margin_left = -22.0
+margin_top = -35.0
+margin_right = 21.0
+margin_bottom = -21.0
+text = "Enemy"
+
+[node name="HPBar" type="ProgressBar" parent="Area2D"]
+margin_left = -21.0
+margin_top = -25.0
+margin_right = 20.0
+margin_bottom = -11.0
+percent_visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "Animate"
+anims/Animate = SubResource( 1 )
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_Area2D_body_entered"]

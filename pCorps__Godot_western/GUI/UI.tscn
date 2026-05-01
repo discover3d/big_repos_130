@@ -1,0 +1,230 @@
+[gd_scene load_steps=10 format=3 uid="uid://ckgd4f5538eg3"]
+
+[ext_resource type="Script" path="res://GUI/health.gd" id="1_ggrp0"]
+[ext_resource type="Script" path="res://GUI/stamina.gd" id="2_3ty54"]
+[ext_resource type="Script" path="res://GUI/ammoAmount.gd" id="3_bemah"]
+[ext_resource type="Texture2D" uid="uid://b6wahuhdh6mbg" path="res://Assets/Icons/shard_01i.png" id="3_tjy5w"]
+[ext_resource type="FontFile" uid="uid://lxeddhw7kru1" path="res://Assets/Font/ARCADECLASSIC.TTF" id="4_rbcx0"]
+[ext_resource type="Texture2D" uid="uid://bqu376dm7d0ph" path="res://Assets/Icons/potion_02a.png" id="5_f24jx"]
+[ext_resource type="Texture2D" uid="uid://cp0lbqnwm6ov" path="res://Assets/Icons/potion_02e.png" id="6_d78j8"]
+[ext_resource type="Script" path="res://GUI/healthAmount.gd" id="6_mdpfq"]
+[ext_resource type="Script" path="res://GUI/staminaAmount.gd" id="8_0kab8"]
+
+[node name="UI" type="CanvasLayer"]
+
+[node name="healthBar" type="ColorRect" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -50.0
+offset_right = 125.0
+offset_bottom = -30.0
+grow_vertical = 0
+color = Color(0.227451, 0.223529, 0.207843, 0.415686)
+script = ExtResource("1_ggrp0")
+
+[node name="value" type="ColorRect" parent="healthBar"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.59953, 0.138542, 0.172222, 1)
+
+[node name="staminaBar" type="ColorRect" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = -25.0
+offset_right = 125.0
+offset_bottom = -5.0
+grow_vertical = 0
+color = Color(0.227451, 0.223529, 0.207843, 0.415686)
+script = ExtResource("2_3ty54")
+
+[node name="value" type="ColorRect" parent="staminaBar"]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.215686, 0.113725, 0.619608, 1)
+
+[node name="ammo" type="ColorRect" parent="."]
+offset_left = 20.0
+offset_top = 8.0
+offset_right = 60.0
+offset_bottom = 28.0
+color = Color(0.227451, 0.223529, 0.207843, 0.415686)
+script = ExtResource("3_bemah")
+
+[node name="icon" type="Sprite2D" parent="ammo"]
+position = Vector2(10, 10)
+texture = ExtResource("3_tjy5w")
+
+[node name="value" type="Label" parent="ammo"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -13.0
+offset_bottom = 13.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_rbcx0")
+theme_override_font_sizes/font_size = 15
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="healthAmount" type="ColorRect" parent="."]
+offset_left = 60.0
+offset_top = 8.0
+offset_right = 100.0
+offset_bottom = 28.0
+color = Color(0.227451, 0.223529, 0.207843, 0.415686)
+script = ExtResource("6_mdpfq")
+
+[node name="icon" type="Sprite2D" parent="healthAmount"]
+position = Vector2(10, 10)
+texture = ExtResource("5_f24jx")
+
+[node name="value" type="Label" parent="healthAmount"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -13.0
+offset_bottom = 13.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_rbcx0")
+theme_override_font_sizes/font_size = 15
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="staminaAmount" type="ColorRect" parent="."]
+offset_left = 100.0
+offset_top = 8.0
+offset_right = 140.0
+offset_bottom = 28.0
+color = Color(0.227451, 0.223529, 0.207843, 0.415686)
+script = ExtResource("8_0kab8")
+
+[node name="icon" type="Sprite2D" parent="staminaAmount"]
+position = Vector2(10, 10)
+texture = ExtResource("6_d78j8")
+
+[node name="value" type="Label" parent="staminaAmount"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -13.0
+offset_bottom = 13.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_rbcx0")
+theme_override_font_sizes/font_size = 15
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="XP" type="ColorRect" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -62.0
+offset_right = -20.0
+offset_bottom = -42.0
+grow_horizontal = 0
+grow_vertical = 0
+color = Color(0.227451, 0.223529, 0.207843, 0.415686)
+
+[node name="Label" type="Label" parent="XP"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 45.0
+offset_bottom = 11.5
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_rbcx0")
+theme_override_font_sizes/font_size = 15
+text = "XP:"
+
+[node name="Value" type="Label" parent="XP"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_rbcx0")
+theme_override_font_sizes/font_size = 15
+text = "100/100	"
+
+[node name="level" type="ColorRect" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -40.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+color = Color(0.227451, 0.223529, 0.207843, 0.415686)
+
+[node name="Label" type="Label" parent="level"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_rbcx0")
+theme_override_font_sizes/font_size = 15
+text = "Level:"
+
+[node name="Value" type="Label" parent="level"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_rbcx0")
+theme_override_font_sizes/font_size = 15
+text = "1		"
+horizontal_alignment = 2
+vertical_alignment = 1
+justification_flags = 162

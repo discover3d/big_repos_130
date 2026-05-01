@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://c16qe67pix0fd"]
+
+[ext_resource type="Script" path="res://Scripts/pick_up.gd" id="1_7hk6b"]
+[ext_resource type="Texture2D" uid="uid://dqxh0ifxmn8oo" path="res://Assets/Icons/crystal_01e.png" id="1_asfl0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7fvxi"]
+
+[node name="pickUp" type="Area2D"]
+script = ExtResource("1_7hk6b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_7fvxi")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_asfl0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
